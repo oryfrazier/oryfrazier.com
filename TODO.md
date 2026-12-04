@@ -17,10 +17,13 @@ Nothing. Checked the Squarespace account on 2026-09-04 — see below.
       card) now points at it, and the `PodcastSeries` JSON-LD on `/projects`
       shares its `@id`. Rationale in README, "The /podcast page".
 
-- [ ] **Add a "start here" trio of real episodes.** The page currently sells the
-      show without naming a single episode, which is the weakest thing about it.
-      Needs three episode titles and Apple/Spotify episode URLs from you — I
-      won't invent them.
+- [x] **"Start here" trio of real episodes** — shipped in 78e93b3. Since
+      2026-12-04 /podcast, /links and /projects also link harddayspodcast.com
+      (via `/go/hard-days-site`).
+
+- [ ] **Link each trio episode to its own page.** Wait until the per-episode
+      pages in the `harddays` repo are deployed (`/episodes/s2e02-joe` 404s on
+      2026-12-04). Until then the trio points at the site as a whole.
 
 - [ ] **Transcripts are the real unlock.** Podcast search is text-blind: a
       crawler or an LLM can read a transcript page and cannot read audio. An
@@ -114,7 +117,9 @@ question. Don't add them without permission.
 
 ## Known limitations, fix if they bite
 
-- [ ] **The no-JS failure redirect goes nowhere useful.** On a failure without
+- [x] **Fixed: the no-JS failure redirect now lands somewhere useful.**
+      `api/contact.mjs` 303s to `/contact#form-error` or `/#form-error`, and a
+      `:target` rule shows the message. Original note, kept for history: On a failure without
       an `Accept: application/json` header the handler 303s to
       `/contact?error=<message>`, but nothing on any page reads that parameter.
       A visitor without JS lands on a blank, reset form with a cryptic query

@@ -22,6 +22,7 @@ export const DESTINATIONS = {
   "ice-cycles": "https://www.ice-cycles.com",
   instagram: "https://www.instagram.com/oryfrazier",
   linkedin: "https://www.linkedin.com/in/ory-frazier/",
+  "hard-days-site": "https://harddayspodcast.com",
 };
 
 /** Where an unknown slug lands. Never a 404: the link was shared in good faith. */
